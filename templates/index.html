@@ -1,58 +1,53 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
 
-\<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz Generator Agent</title>
 
-```
-<title>AI Quiz Generator Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
 
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}">
-```
+<body>
 
-\</head>
+    <h1>✨ AI Quiz Generator Agent</h1>
 
-\<body>
+    <p>Create Your Own Quiz with Artificial Intelligence</p>
 
-```
-<h1>✨ AI Quiz Generator Agent</h1>
+    <div class="input-container">
 
-<p>Create Your Own Quiz with Artificial Intelligence</p>
+        <select id="subject">
+            <option value="">Select Subject</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="C Programming">C Programming</option>
+            <option value="HTML">HTML</option>
+            <option value="Science">Science</option>
+        </select>
 
-<div class="input-container">
+        <input
+            type="text"
+            id="topic"
+            placeholder="Enter quiz topic"
+        >
 
-    <select id="subject">
-        <option value="">Select Subject</option>
-        <option value="Python">Python</option>
-        <option value="Java">Java</option>
-        <option value="C Programming">C Programming</option>
-        <option value="HTML">HTML</option>
-        <option value="Science">Science</option>
-    </select>
+        <select id="difficulty">
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+        </select>
 
-    <input
-        type="text"
-        id="topic"
-        placeholder="Enter quiz topic"
-    >
+        <button onclick="generateQuiz()">
+            Generate Quiz ✨
+        </button>
 
-    <select id="difficulty">
-        <option value="Easy">Easy</option>
-        <option value="Medium">Medium</option>
-        <option value="Hard">Hard</option>
-    </select>
+    </div>
 
-    <button onclick="generateQuiz()">
-        Generate Quiz ✨
-    </button>
+    <div id="result"></div>
 
-</div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
-<div id="result"></div>
-
-<script src="{{ url_for('static', filename='script.js') }}"></script>
-```
-
-\</body>
-\</html>
+</body>
+</html>
