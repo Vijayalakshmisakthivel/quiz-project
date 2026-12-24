@@ -1,3 +1,4 @@
+```python
 from flask import Flask, render_template, request, jsonify
 from groq import Groq
 from dotenv import load_dotenv
@@ -17,10 +18,16 @@ def home():
 @app.route("/generate", methods=["POST"])
 def generate_quiz():
 
-    topic = request.json.get("topic", "").strip()
+    data = request.json
+
+    topic = data.get("topic", "").strip()
+    difficulty = data.get("difficulty", "Easy").strip()
 
     if not topic:
         return jsonify({"error": "Please enter a topic"}), 400
+
+    if difficulty not in ["Easy", "Medium", "Hard"]:
+        return jsonify({"error": "Invalid difficulty level"}), 400
 
     api_key = os.getenv("GROQ_API_KEY")
 
@@ -36,16 +43,18 @@ def generate_quiz():
             messages=[
                 {
                     "role": "system",
-                    "content": """
+                    "content": f"""
                     You are an AI Quiz Generator.
 
-                    Generate exactly 5 multiple choice questions.
+                    Generate exactly 10 multiple choice questions.
+
+                    Difficulty level: {difficulty}
 
                     Return only valid JSON in this format:
 
-                    {
+                    {{
                         "questions": [
-                            {
+                            {{
                                 "question": "Question text",
                                 "options": [
                                     "Option A",
@@ -55,23 +64,24 @@ def generate_quiz():
                                 ],
                                 "answer": "Correct option",
                                 "explanation": "Simple explanation"
-                            }
+                            }}
                         ]
-                    }
+                    }}
 
                     Rules:
-                    1. Generate exactly 5 questions.
+                    1. Generate exactly 10 questions.
                     2. Give exactly 4 options for each question.
                     3. Only one option must be correct.
                     4. The answer must exactly match one option.
                     5. Give a simple explanation for every answer.
                     6. Questions must be related to the given topic.
-                    7. Do not add unnecessary text.
+                    7. Follow the selected difficulty level.
+                    8. Do not add unnecessary text.
                     """
                 },
                 {
                     "role": "user",
-                    "content": f"Create a quiz about {topic}"
+                    "content": f"Create a {difficulty} level quiz about {topic}"
                 }
             ]
         )
@@ -86,3 +96,4 @@ def generate_quiz():
 
 if __name__ == "__main__":
     app.run(debug=True)
+```
