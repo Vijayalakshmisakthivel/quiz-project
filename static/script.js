@@ -1,8 +1,15 @@
 let quizData = [];
 
 async function generateQuiz() {
+    const subject = document.getElementById("subject").value;
     const topic = document.getElementById("topic").value.trim();
+    const difficulty = document.getElementById("difficulty").value;
     const result = document.getElementById("result");
+
+    if (subject === "") {
+        alert("Please select a subject!");
+        return;
+    }
 
     if (topic === "") {
         alert("Please enter a topic!");
@@ -17,7 +24,10 @@ async function generateQuiz() {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ topic: topic })
+            body: JSON.stringify({
+                topic: subject + " - " + topic,
+                difficulty: difficulty
+            })
         });
 
         const data = await response.json();
@@ -39,7 +49,12 @@ async function generateQuiz() {
 function displayQuiz() {
     const result = document.getElementById("result");
 
-    result.innerHTML = `<h2 class="quiz-heading">${document.getElementById("topic").value} Quiz</h2>`;
+    result.innerHTML = `
+        <h2 class="quiz-heading">
+            ${document.getElementById("topic").value} Quiz
+        </h2>
+        <p>Difficulty: ${document.getElementById("difficulty").value}</p>
+    `;
 
     quizData.forEach((q, index) => {
 
