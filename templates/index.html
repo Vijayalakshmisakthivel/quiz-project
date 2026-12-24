@@ -1,39 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
+\<!DOCTYPE html>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<html lang="en">
 
-    <title>AI Quiz Generator Agent</title>
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-</head>
+```
+<title>AI Quiz Generator Agent</title>
 
-<body>
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+```
 
-    <h1>✨ AI Quiz Generator Agent</h1>
+\</head>
 
-    <p>Create Your Own Quiz with Artificial Intelligence</p>
+\<body>
 
-    <div class="input-container">
+```
+<h1>✨ AI Quiz Generator Agent</h1>
 
-        <input
-            type="text"
-            id="topic"
-            placeholder="Enter any topic (Java, Python, Science...)"
-        >
+<p>Create Your Own Quiz with Artificial Intelligence</p>
 
-        <button onclick="generateQuiz()">
-            Generate Quiz ✨
-        </button>
+<div class="input-container">
 
-    </div>
+    <select id="subject">
+        <option value="">Select Subject</option>
+        <option value="Python">Python</option>
+        <option value="Java">Java</option>
+        <option value="C Programming">C Programming</option>
+        <option value="HTML">HTML</option>
+        <option value="Science">Science</option>
+    </select>
 
-    <div id="result"></div>
+    <input
+        type="text"
+        id="topic"
+        placeholder="Enter quiz topic"
+    >
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <select id="difficulty">
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+    </select>
 
-</body>
-</html>
+    <button onclick="generateQuiz()">
+        Generate Quiz ✨
+    </button>
+
+</div>
+
+<div id="result"></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+```
+
+\</body>
+\</html>
