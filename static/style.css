@@ -127,3 +127,39 @@ button:hover {
         padding: 18px;
     }
 }
+.input-container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(65, 40, 110, 0.15);
+}
+
+select,
+input {
+    display: block;
+    width: 100%;
+    margin: 15px auto;
+    padding: 15px;
+    border: 2px solid #d5c2f5;
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    background: white;
+    color: #57348c;
+}
+
+select:focus,
+input:focus {
+    outline: none;
+    border-color: #8950d5;
+}
+
+.input-container button {
+    width: 100%;
+}
+
+button:active {
+    transform: scale(0.98);
+}
